@@ -376,11 +376,8 @@ def update_readme_stats(age_data, commit_data, star_data, repo_data, contrib_dat
     """
     table = (
         STATS_BEGIN + "\n"
-        "| | |\n"
-        "|---|---|\n"
-        f"| 📦 **{repo_data}** repositories | ⭐ **{star_data}** stars received |\n"
-        f"| 📝 **{commit_data:,}** commits | 👥 **{follower_data}** followers |\n"
-        f"| 🤝 **{contrib_data}** repositories contributed to | 📊 **{loc_data[2]}** lines of code |\n"
+        f"📦 **{repo_data}** repositories &nbsp;&nbsp;·&nbsp;&nbsp; ⭐ **{star_data}** stars received &nbsp;&nbsp;·&nbsp;&nbsp; 📝 **{commit_data:,}** commits\n\n"
+        f"👥 **{follower_data}** followers &nbsp;&nbsp;·&nbsp;&nbsp; 🤝 **{contrib_data}** repositories contributed to &nbsp;&nbsp;·&nbsp;&nbsp; 📊 **{loc_data[2]}** lines of code\n"
         + STATS_END
     )
     path = 'README.md'
