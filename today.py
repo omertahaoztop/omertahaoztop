@@ -6,6 +6,11 @@ from lxml import etree
 import time
 import hashlib
 import urllib3
+import re
+
+# README markers the daily build updates
+STATS_BEGIN = "<!-- STATS:BEGIN -->"
+STATS_END = "<!-- STATS:END -->"
 
 # Fine-grained personal access token with All Repositories access:
 # Account permissions: read:Followers, read:Starring, read:Watching
@@ -365,6 +370,27 @@ def find_and_replace(root, element_id, new_text):
         element.text = new_text
 
 
+def update_readme_stats(age_data, commit_data, star_data, repo_data, contrib_data, follower_data, loc_data):
+    """
+    Writes the current numbers into the stats table in README.md.
+    """
+    table = (
+        STATS_BEGIN + "\n"
+        "| | |\n"
+        "|---|---|\n"
+        f"| 📦 **{repo_data}** repositories | ⭐ **{star_data}** stars received |\n"
+        f"| 📝 **{commit_data:,}** commits | 👥 **{follower_data}** followers |\n"
+        f"| 🤝 **{contrib_data}** repositories contributed to | 📊 **{loc_data[2]}** lines of code |\n"
+        + STATS_END
+    )
+    path = 'README.md'
+    with open(path, 'r', encoding='utf-8') as f:
+        text = f.read()
+    text = re.sub(re.escape(STATS_BEGIN) + r".*?" + re.escape(STATS_END), table, text, flags=re.DOTALL)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
 def commit_counter(comment_size):
     """
     Counts up my total commits, using the cache file created by cache_builder.
@@ -473,8 +499,7 @@ if __name__ == '__main__':
 
     for index in range(len(total_loc)-1): total_loc[index] = '{:,}'.format(total_loc[index]) # format added, deleted, and total LOC
 
-    svg_overwrite('dark_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
-    svg_overwrite('light_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
+    update_readme_stats(age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
 
     # move cursor to override 'Calculation times:' with 'Total function time:' and the total function time, then move cursor back
     print('\033[F\033[F\033[F\033[F\033[F\033[F\033[F\033[F',
