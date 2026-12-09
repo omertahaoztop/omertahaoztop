@@ -14,6 +14,7 @@ I build small, useful tools for the systems I run every day: terminals, agents, 
 
 | Project | What it is | Stack |
 |---|---|---|
+| [**kernmd**](https://github.com/omertahaoztop/kernmd) | Single-binary Markdown knowledge engine with hybrid search, MCP, and embedded Web UI | Go, React |
 | [**koreader-plugins**](https://github.com/omertahaoztop/koreader-plugins) | Sleep screen with reading streak & daily goal, plus automatic downloads from a self‑hosted BookOrbit server | Lua |
 | [**seenboard**](https://github.com/omertahaoztop/seenboard) | A lightweight, self‑hostable status board | Rust |
 | [**omp-orchestrator**](https://github.com/omertahaoztop/omp-orchestrator) | Desktop app for running many coding‑agent sessions at once | TypeScript |
