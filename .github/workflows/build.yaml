@@ -6,20 +6,24 @@ on:
   schedule:
     - cron: "0 4 * * *"
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
       - name: Get Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Configure pip cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('cache/requirements.txt') }}
@@ -34,4 +38,14 @@ jobs:
           USER_NAME: ${{ secrets.USER_NAME }}
         run: python today.py
       - name: Commit
-        run: git add . && git diff && git config --global user.email "omertahaoztop@gmail.com" && git config --global user.name "Ömer Taha Öztop" && git commit -m "Updated README" -a || echo "No changes to commit" && git push
+        run: |
+          git config user.email "omertahaoztop@gmail.com"
+          git config user.name "Ömer Taha Öztop"
+          git add README.md cache/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git diff --cached --stat
+            git commit -m "Updated README"
+            git push
+          fi
