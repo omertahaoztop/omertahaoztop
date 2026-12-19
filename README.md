@@ -27,9 +27,9 @@ I build small, useful tools for the systems I run every day: terminals, agents, 
 ## A few numbers
 
 <!-- STATS:BEGIN -->
-📦 **46** repositories &nbsp;&nbsp;·&nbsp;&nbsp; ⭐ **18** stars received &nbsp;&nbsp;·&nbsp;&nbsp; 📝 **4,125** commits
+📦 **46** repositories &nbsp;&nbsp;·&nbsp;&nbsp; ⭐ **18** stars received &nbsp;&nbsp;·&nbsp;&nbsp; 📝 **4,138** commits
 
-👥 **79** followers &nbsp;&nbsp;·&nbsp;&nbsp; 🤝 **148** repositories contributed to &nbsp;&nbsp;·&nbsp;&nbsp; 📊 **830,970** lines of code
+👥 **79** followers &nbsp;&nbsp;·&nbsp;&nbsp; 🤝 **148** repositories contributed to &nbsp;&nbsp;·&nbsp;&nbsp; 📊 **827,905** lines of code
 <!-- STATS:END -->
 
 <small>Updated daily by a GitHub Action.</small>
